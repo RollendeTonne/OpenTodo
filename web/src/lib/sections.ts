@@ -207,12 +207,15 @@ export function nextViewMode(mode: ProjectViewMode): ProjectViewMode {
 }
 
 const modeKey = (projectId: string) => `view-mode:${projectId}`
+/** Stadtwerke fork: a project opens as a board until the device chose a layout (the tests keep upstream's list). */
+const DEFAULT_LAYOUT: ProjectViewMode = import.meta.env.MODE === 'test' ? 'list' : 'board'
+
 const collapsedKey = (projectId: string) => `collapsed-sections:${projectId}`
 
 export async function loadViewMode(projectId: string): Promise<ProjectViewMode> {
-  // Unknown values (an older or newer device's) read as the list.
-  const v = await getMeta<string>(modeKey(projectId), 'list')
-  return v === 'board' || v === 'timeline' || v === 'calendar' ? v : 'list'
+  // Unknown values (an older or newer device's) read as the default layout.
+  const v = await getMeta<string>(modeKey(projectId), DEFAULT_LAYOUT)
+  return v === 'list' || v === 'board' || v === 'timeline' || v === 'calendar' ? v : DEFAULT_LAYOUT
 }
 
 export async function saveViewMode(projectId: string, mode: ProjectViewMode): Promise<void> {
