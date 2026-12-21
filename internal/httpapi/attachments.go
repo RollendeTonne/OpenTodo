@@ -750,3 +750,12 @@ func storedFile(a opsync.Entity) string {
 	}
 	return idOf(a["id"])
 }
+
+// attachmentUploadsPerHour is the per-account upload limit (Stadtwerke fork):
+// OPENTODO_ATTACHMENT_UPLOADS_PER_HOUR, 1 to 100000; anything else keeps upstream's 120.
+func attachmentUploadsPerHour() int {
+	if n, err := strconv.Atoi(os.Getenv("OPENTODO_ATTACHMENT_UPLOADS_PER_HOUR")); err == nil && n >= 1 && n <= 100000 {
+		return n
+	}
+	return 120
+}

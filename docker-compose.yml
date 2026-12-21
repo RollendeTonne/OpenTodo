@@ -32,6 +32,8 @@ services:
       - OPENTODO_SESSION_DAYS=${OPENTODO_SESSION_DAYS:-90}
       - OPENTODO_LOG_LEVEL=${OPENTODO_LOG_LEVEL:-info}
       - OPENTODO_IMPORT_MAX_MB=${OPENTODO_IMPORT_MAX_MB:-20}
+      # Stadtwerke fork: uploads per hour and account (default 120).
+      - OPENTODO_ATTACHMENT_UPLOADS_PER_HOUR=${OPENTODO_ATTACHMENT_UPLOADS_PER_HOUR:-}
       - OPENTODO_TRASH_RETENTION_DAYS=${OPENTODO_TRASH_RETENTION_DAYS:-}
       - OPENTODO_PUSH=${OPENTODO_PUSH:-}
       # Public demo instance (docs/self-hosting/demo.md); leave empty on a real server.
